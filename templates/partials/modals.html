@@ -7,6 +7,7 @@
         <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
       </div>
       <div class="modal-body">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
         <div class="mb-3">
           <label class="form-label">نام آیتم</label>
           <input name="name" class="form-control" placeholder="مثلاً لته" required>
@@ -41,6 +42,7 @@
         <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
       </div>
       <div class="modal-body">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
         <input type="hidden" name="id" id="menuEditId">
         <div class="mb-3">
           <label class="form-label">نام آیتم</label>
@@ -76,6 +78,7 @@
         <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
       </div>
       <div class="modal-body">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
         <div class="row g-2">
           <div class="col-md-6">
             <label class="form-label">نام</label>
@@ -108,6 +111,7 @@
         <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
       </div>
       <div class="modal-body">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
         <input type="hidden" id="customerEditId" name="id">
         <div class="row g-2">
           <div class="col-md-6">
@@ -142,6 +146,7 @@
       </div>
 
       <div class="modal-body">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
         <div class="row g-3">
           <div class="col-md-6">
             <label class="form-label">مشتری</label>
@@ -204,6 +209,7 @@
       </div>
 
       <div class="modal-body">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
         <input type="hidden" id="orderEditId" name="id">
         <div class="row g-3">
           <div class="col-md-6">

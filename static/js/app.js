@@ -52,6 +52,16 @@ function openConfirmDelete(kind, id, label){
 function setupDashboard(cfg){
   __deleteCfg = cfg;
 
+  document.addEventListener('click', (ev) => {
+    const btn = ev.target.closest('[data-delete-kind]');
+    if (!btn) return;
+    openConfirmDelete(
+      btn.getAttribute('data-delete-kind'),
+      btn.getAttribute('data-delete-id'),
+      btn.getAttribute('data-delete-label') || ''
+    );
+  });
+
   // MENU EDIT modal
   const menuEditModal = document.getElementById('menuEditModal');
   if(menuEditModal){

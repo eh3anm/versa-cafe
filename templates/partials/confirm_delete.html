@@ -6,6 +6,7 @@
         <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
       </div>
       <div class="modal-body">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
         <div class="d-flex gap-3 align-items-start">
           <div class="delete-icon">
             <i class="bi bi-exclamation-triangle-fill"></i>

@@ -142,7 +142,10 @@
                 <i class="bi bi-pencil"></i>
               </button>
               <button class="btn btn-sm btn-outline-danger"
-                      onclick="openConfirmDelete('menu', {{ it.ID }}, '{{ it.Name|replace("'","\'") }}')">
+                      type="button"
+                      data-delete-kind="menu"
+                      data-delete-id="{{ it.ID }}"
+                      data-delete-label="{{ it.Name }}">
                 <i class="bi bi-trash"></i>
               </button>
             </td>
@@ -202,7 +205,10 @@
                 <i class="bi bi-pencil"></i>
               </button>
               <button class="btn btn-sm btn-outline-danger"
-                      onclick="openConfirmDelete('customer', {{ u.ID }}, '{{ (u.FirstName ~ ' ' ~ u.LastName)|replace("'","\'") }}')">
+                      type="button"
+                      data-delete-kind="customer"
+                      data-delete-id="{{ u.ID }}"
+                      data-delete-label="{{ u.FirstName }} {{ u.LastName }}">
                 <i class="bi bi-trash"></i>
               </button>
             </td>
@@ -261,6 +267,8 @@
                 <span class="badge text-bg-success">{{ o.Status }}</span>
               {% elif o.Status == 'لغو شد' %}
                 <span class="badge text-bg-danger">{{ o.Status }}</span>
+              {% elif o.Status == 'تحویل شد' %}
+                <span class="badge text-bg-info">{{ o.Status }}</span>
               {% else %}
                 <span class="badge text-bg-warning">{{ o.Status }}</span>
               {% endif %}
@@ -280,13 +288,16 @@
                 <i class="bi bi-pencil"></i>
               </button>
               <button class="btn btn-sm btn-outline-danger"
-                      onclick="openConfirmDelete('order', {{ o.OrderID }}, 'سفارش #{{ o.OrderID }}')">
+                      type="button"
+                      data-delete-kind="order"
+                      data-delete-id="{{ o.OrderID }}"
+                      data-delete-label="سفارش #{{ o.OrderID }}">
                 <i class="bi bi-trash"></i>
               </button>
             </td>
           </tr>
           {% else %}
-          <tr><td colspan="7" class="text-center text-secondary py-4">هیچ سفارشی ثبت نشده است.</td></tr>
+          <tr><td colspan="9" class="text-center text-secondary py-4">هیچ سفارشی ثبت نشده است.</td></tr>
           {% endfor %}
         </tbody>
       </table>
