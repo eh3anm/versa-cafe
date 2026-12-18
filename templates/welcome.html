@@ -1,108 +1,82 @@
 {% extends 'base.html' %}
-{% block title %}خوش آمدید | کافه ورس{% endblock %}
+{% block title %}کافه ورس | سیستم مدیریت کافه{% endblock %}
 
 {% block body %}
-<div class="vers-hero">
-  <div class="container py-5">
-    <div class="row align-items-center g-4 py-4">
-      <div class="col-lg-7">
-        <span class="badge rounded-pill text-bg-light-subtle border border-white/20 mb-3">
-          نسخه حرفه‌ای سیستم مدیریت کافه ورس
-        </span>
-        <h1 class="display-5 fw-bold text-white mb-3">
-          همه چیزِ کافه، یک‌جا
-        </h1>
-        <p class="lead text-white-50 mb-4">
-          داشبورد سریع، ساده و شیک برای مدیریت روزانه. با طراحی راست‌چین، ریسپانسیو و مدرن.
-        </p>
+<div class="cafe-landing">
+  <nav class="landing-nav">
+    <a class="brand-lockup" href="{{ url_for('welcome') }}">
+      <span class="brand-seal"><i class="bi bi-cup-hot-fill"></i></span>
+      <span>
+        <div class="brand-name">کافه ورس</div>
+        <div class="brand-sub">VersCafe Specialty POS</div>
+      </span>
+    </a>
+    <div class="landing-clock">
+      <i class="bi bi-clock text-secondary"></i>
+      <span id="todayText">—</span>
+    </div>
+  </nav>
 
-        <div class="d-flex flex-wrap gap-2">
-          <a class="btn btn-lg btn-cream shadow-sm" href="{{ url_for('dashboard') }}">
-            ورود به داشبورد
-            <i class="bi bi-arrow-left-short ms-1"></i>
-          </a>
-        </div>
+  <section class="landing-hero">
+    <div>
+      <div class="hero-kicker">مدیریت آفلاین، سریع و دقیق برای کافه‌های مدرن</div>
+      <h1 class="hero-display">ریتم روزانه کافه،<br>منظم و در دسترس شما</h1>
+      <p class="hero-lead">
+        از کنترل لحظه‌ای منو و دسته‌بندی‌ها تا ثبت سریع سفارش‌های سالن و بیرون‌بر، مدیریت مشتریان و رصد دقیق فروش خالص بدون نیاز به اینترنت یا سرور دیتابیس خارجی.
+      </p>
 
-        <div class="mt-4 d-flex flex-wrap gap-3 text-white-50 small">
-          <div><i class="bi bi-shield-check me-1"></i> فرم‌ها با اعتبارسنجی</div>
-          <div><i class="bi bi-lightning-charge me-1"></i> جستجو و فیلتر سریع</div>
-          <div><i class="bi bi-gear me-1"></i> ویرایش/حذف کامل</div>
-        </div>
+      <div class="d-flex flex-wrap gap-3">
+        <a class="btn-espresso" href="{{ url_for('dashboard') }}">
+          ورود به داشبورد عملیات
+          <i class="bi bi-arrow-left"></i>
+        </a>
+        <a class="btn-outline-warm" href="{{ url_for('dashboard') }}#orders">
+          <i class="bi bi-receipt"></i>
+          مشاهده سفارش‌ها
+        </a>
       </div>
 
-      <div class="col-lg-5">
-        <div class="glass-card p-4">
-          <div class="d-flex align-items-center justify-content-between">
-            <div>
-              <div class="text-white-50 small">امروز</div>
-              <div class="h5 text-white mb-0" id="todayText">—</div>
-            </div>
-            <div class="icon-bubble">
-              <i class="bi bi-cup-hot-fill"></i>
-            </div>
-          </div>
-
-          <hr class="border-white/20 my-4">
-
-          <div class="row g-3">
-            <div class="col-6">
-              <div class="mini-stat">
-                <div class="label">طراحی و توسعه</div>
-                <div class="value">خدادوست</div>
-              </div>
-            </div>
-            <div class="col-6">
-              <div class="mini-stat">
-                <div class="label">برای درس</div>
-                <div class="value">طراحی واسط</div>
-              </div>
-            </div>
-            <div class="col-12">
-              <div class="mini-stat">
-                <div class="label">نکته</div>
-                <div class="value">برای ویرایش/حذف روی دکمه‌های هر ردیف بزنید</div>
-              </div>
-            </div>
-          </div>
-
-          <div class="mt-4">
-            <a class="btn w-100 btn-outline-light" href="{{ url_for('dashboard') }}">
-              شروع کنیم
-            </a>
-          </div>
+      <div class="hero-metrics">
+        <div>
+          <div class="hero-metric-val">۱۰۰٪ آفلاین</div>
+          <div class="hero-metric-label">پایگاه داده SQLite داخلی</div>
+        </div>
+        <div>
+          <div class="hero-metric-val">محاسبه آنی</div>
+          <div class="hero-metric-label">جمع فاکتور و فروش خالص</div>
+        </div>
+        <div>
+          <div class="hero-metric-val">ایمن با CSRF</div>
+          <div class="hero-metric-label">اعتبارسنجی کامل فرم‌ها</div>
         </div>
       </div>
     </div>
-  </div>
 
-  <div class="vers-wave"></div>
+    <div class="hero-photo-frame">
+      <img src="{{ url_for('static', filename='images/hero-cafe.jpg') }}" alt="فضای بار قهوه تخصصی کافه ورس">
+      <div class="hero-photo-caption">
+        <div>
+          <div class="fw-bold small">میز عملیات کافه ورس</div>
+          <div class="opacity-75" style="font-size: 12px;">مدیریت یکپارچه منو، مشتریان و سفارش‌ها</div>
+        </div>
+        <a href="{{ url_for('dashboard') }}" class="btn btn-sm btn-light fw-bold px-3 rounded-3">شروع کار</a>
+      </div>
+    </div>
+  </section>
 </div>
 {% endblock %}
 
 {% block scripts %}
 <script>
   const todayEl = document.getElementById('todayText');
-
   function updateNow() {
     const d = new Date();
-    const opts = {
-      weekday: 'long',
-      year: 'numeric',
-      month: 'long',
-      day: 'numeric',
-      hour: '2-digit',
-      minute: '2-digit',
-      second: '2-digit',
-      hour12: false
-    };
-    todayEl.textContent = d.toLocaleString('fa-IR', opts);
+    todayEl.textContent = d.toLocaleString('fa-IR', {
+      weekday: 'long', year: 'numeric', month: 'long', day: 'numeric',
+      hour: '2-digit', minute: '2-digit', hour12: false
+    });
   }
-
-  updateNow();               // فوری نمایش بده
-  setInterval(updateNow, 1000); // هر ثانیه آپدیت
+  updateNow();
+  setInterval(updateNow, 15000);
 </script>
 {% endblock %}
-
-
-
-

@@ -1,318 +1,320 @@
 {% extends 'base.html' %}
-{% block title %}داشبورد | کافه ورس{% endblock %}
+{% block title %}داشبورد عملیات | کافه ورس{% endblock %}
 
 {% block body %}
-<nav class="navbar navbar-expand-lg navbar-dark vers-navbar sticky-top">
-  <div class="container">
-    <a class="navbar-brand d-flex align-items-center gap-2" href="{{ url_for('welcome') }}">
-      <span class="brand-dot"></span>
-      <span class="fw-bold">VersCafe</span>
-      <span class="opacity-75 small">Admin</span>
+<div class="ops-shell">
+  <aside class="ops-sidebar">
+    <a class="ops-brand" href="{{ url_for('welcome') }}">
+      <span class="ops-brand-mark"><i class="bi bi-cup-hot-fill"></i></span>
+      <div>
+        <div class="fw-bold fs-6">کافه ورس</div>
+        <div style="font-size: 11px; opacity: .65;">VersCafe Operations</div>
+      </div>
     </a>
 
-    <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#navOffcanvas">
-      <span class="navbar-toggler-icon"></span>
-    </button>
+    <nav class="ops-nav">
+      <a class="active" href="#overview"><i class="bi bi-grid-1x2-fill"></i><span>نمای کلی فروش</span></a>
+      <a href="#orders"><i class="bi bi-receipt-cutoff"></i><span>مدیریت سفارش‌ها</span></a>
+      <a href="#menu"><i class="bi bi-cup-straw"></i><span>منوی کافه</span></a>
+      <a href="#customers"><i class="bi bi-people-fill"></i><span>باشگاه مشتریان</span></a>
+      <a href="{{ url_for('welcome') }}"><i class="bi bi-house-door"></i><span>صفحه خوش‌آمدگویی</span></a>
+    </nav>
 
-    <div class="offcanvas offcanvas-end text-bg-dark" tabindex="-1" id="navOffcanvas">
-      <div class="offcanvas-header">
-        <h5 class="offcanvas-title">منو</h5>
-        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"></button>
+    <div class="ops-sidebar-foot">
+      <div>Flask 3.1 &bull; SQLite 3</div>
+      <div class="mt-1">ساخته‌شده برای کافه ورس</div>
+    </div>
+  </aside>
+
+  <main class="ops-main" id="overview">
+    <div class="ops-topbar">
+      <div>
+        <h1>میز عملیات کافه ورس</h1>
+        <p>گزارش زنده فروش خالص، مدیریت منو، مشتریان و وضعیت سفارش‌های روزانه</p>
       </div>
-      <div class="offcanvas-body">
-        <ul class="navbar-nav ms-auto gap-lg-2">
-          <li class="nav-item"><a class="nav-link" href="#overview"><i class="bi bi-speedometer2 me-1"></i>نمای کلی</a></li>
-          <li class="nav-item"><a class="nav-link" href="#menu"><i class="bi bi-card-list me-1"></i>منو</a></li>
-          <li class="nav-item"><a class="nav-link" href="#customers"><i class="bi bi-people me-1"></i>مشتریان</a></li>
-          <li class="nav-item"><a class="nav-link" href="#orders"><i class="bi bi-receipt me-1"></i>سفارش‌ها</a></li>
-        </ul>
+      <div class="d-flex flex-wrap gap-2">
+        <button class="btn btn-outline-secondary btn-sm px-3 rounded-3" data-bs-toggle="modal" data-bs-target="#menuCreateModal">
+          <i class="bi bi-plus-circle me-1"></i> آیتم منو
+        </button>
+        <button class="btn btn-primary btn-sm px-3" data-bs-toggle="modal" data-bs-target="#orderCreateModal">
+          <i class="bi bi-bag-plus-fill me-1"></i> ثبت سفارش جدید
+        </button>
       </div>
     </div>
-  </div>
-</nav>
 
-<header class="container py-4" id="overview">
-  {% with messages = get_flashed_messages(with_categories=true) %}
-    {% if messages %}
-      <div class="mb-3">
-        {% for category, message in messages %}
-          <div class="alert alert-{{ category }} alert-dismissible fade show shadow-sm" role="alert">
-            {{ message }}
-            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="mb-3">
+          {% for category, message in messages %}
+            <div class="alert alert-{{ category }} alert-dismissible fade show shadow-sm rounded-4" role="alert">
+              {{ message }}
+              <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-icon crema"><i class="bi bi-cash-stack"></i></div>
+        <div>
+          <div class="kpi-label">فروش خالص (بدون لغوشده)</div>
+          <div class="kpi-value">{{ stats.revenue|money }} <span class="kpi-unit">تومان</span></div>
+        </div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-icon matcha"><i class="bi bi-receipt"></i></div>
+        <div>
+          <div class="kpi-label">کل سفارش‌ها</div>
+          <div class="kpi-value">{{ stats.orders|money }}</div>
+        </div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-icon espresso"><i class="bi bi-people"></i></div>
+        <div>
+          <div class="kpi-label">مشتریان ثبت‌شده</div>
+          <div class="kpi-value">{{ stats.customers|money }}</div>
+        </div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-icon amber"><i class="bi bi-cup-hot"></i></div>
+        <div>
+          <div class="kpi-label">آیتم‌های منو</div>
+          <div class="kpi-value">{{ stats["items"]|money }}</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ORDERS FIRST FOR OPERATIONS FLOW -->
+    <section class="panel" id="orders">
+      <div class="panel-head">
+        <div>
+          <h2>سفارش‌های کافه</h2>
+          <div class="text-secondary small">پیگیری وضعیت آماده‌سازی، پرداخت و یادداشت باریستا</div>
+        </div>
+        <div class="d-flex gap-2">
+          <div class="input-group input-group-sm vers-search">
+            <span class="input-group-text"><i class="bi bi-search"></i></span>
+            <input id="orderSearch" class="form-control" placeholder="جستجو در سفارش‌ها..." oninput="filterTable('orderSearch','ordersTable')">
           </div>
+          <button class="btn btn-sm btn-primary" data-bs-toggle="modal" data-bs-target="#orderCreateModal">
+            <i class="bi bi-plus-lg me-1"></i> سفارش جدید
+          </button>
+        </div>
+      </div>
+
+      <div class="filter-pills" id="orderStatusPills">
+        <button type="button" class="filter-pill active" data-status-filter="">همه ({{ orders|length }})</button>
+        {% for st in order_statuses %}
+          <button type="button" class="filter-pill" data-status-filter="{{ st }}">{{ st }}</button>
         {% endfor %}
       </div>
-    {% endif %}
-  {% endwith %}
 
-  <div class="row g-3">
-    <div class="col-md-3">
-      <div class="stat-card">
-        <div class="icon"><i class="bi bi-cash-coin"></i></div>
-        <div class="meta">
-          <div class="label">فروش کل</div>
-          <div class="value">{{ stats.revenue|money }} <span class="unit">تومان</span></div>
-        </div>
+      <div class="table-responsive mt-2">
+        <table class="table align-middle table-hover" id="ordersTable">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>مشتری</th>
+              <th>آیتم</th>
+              <th>تعداد</th>
+              <th>جمع فاکتور</th>
+              <th>وضعیت</th>
+              <th>یادداشت</th>
+              <th class="text-center">تاریخ ثبت</th>
+              <th class="text-end">عملیات</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for o in orders %}
+            <tr data-order-status="{{ o.Status }}">
+              <td class="text-secondary fw-semibold">#{{ o.OrderID }}</td>
+              <td class="fw-semibold">{{ o.FirstName }} {{ o.LastName }}</td>
+              <td>{{ o.ItemName }} <span class="text-secondary small">({{ o.Category }})</span></td>
+              <td>{{ o.Quantity }}</td>
+              <td class="fw-bold">{{ o.TotalPrice|money }} <span class="text-secondary small fw-normal">تومان</span></td>
+              <td>
+                {% if o.Status == 'پرداخت شد' %}
+                  <span class="badge rounded-pill text-bg-success px-3">{{ o.Status }}</span>
+                {% elif o.Status == 'لغو شد' %}
+                  <span class="badge rounded-pill text-bg-danger px-3">{{ o.Status }}</span>
+                {% elif o.Status == 'تحویل شد' %}
+                  <span class="badge rounded-pill text-bg-info px-3">{{ o.Status }}</span>
+                {% else %}
+                  <span class="badge rounded-pill text-bg-warning px-3">{{ o.Status }}</span>
+                {% endif %}
+              </td>
+              <td class="text-secondary">{{ o.Notes or '—' }}</td>
+              <td class="text-center text-secondary small">{{ o.CreatedAt }}</td>
+              <td class="text-end">
+                <button class="btn btn-sm btn-outline-secondary rounded-3"
+                        data-bs-toggle="modal"
+                        data-bs-target="#orderEditModal"
+                        data-id="{{ o.OrderID }}"
+                        data-user="{{ o.UserID }}"
+                        data-item="{{ o.ItemID }}"
+                        data-qty="{{ o.Quantity }}"
+                        data-status="{{ o.Status }}"
+                        data-notes="{{ o.Notes or '' }}">
+                  <i class="bi bi-pencil"></i>
+                </button>
+                <button class="btn btn-sm btn-outline-danger rounded-3"
+                        type="button"
+                        data-delete-kind="order"
+                        data-delete-id="{{ o.OrderID }}"
+                        data-delete-label="سفارش #{{ o.OrderID }}">
+                  <i class="bi bi-trash"></i>
+                </button>
+              </td>
+            </tr>
+            {% else %}
+            <tr><td colspan="9" class="text-center text-secondary py-4">هیچ سفارشی ثبت نشده است.</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
       </div>
-    </div>
-    <div class="col-md-3">
-      <div class="stat-card">
-        <div class="icon"><i class="bi bi-receipt"></i></div>
-        <div class="meta">
-          <div class="label">تعداد سفارش‌ها</div>
-          <div class="value">{{ stats.orders|money }}</div>
-        </div>
-      </div>
-    </div>
-    <div class="col-md-3">
-      <div class="stat-card">
-        <div class="icon"><i class="bi bi-people"></i></div>
-        <div class="meta">
-          <div class="label">مشتریان</div>
-          <div class="value">{{ stats.customers|money }}</div>
-        </div>
-      </div>
-    </div>
-    <div class="col-md-3">
-      <div class="stat-card">
-        <div class="icon"><i class="bi bi-card-list"></i></div>
-        <div class="meta">
-          <div class="label">آیتم‌های منو</div>
-          <div class="value">{{ stats["items"]|money }}</div>
-        </div>
-      </div>
-    </div>
-  </div>
-</header>
+    </section>
 
-<main class="container pb-5">
-  <!-- MENU -->
-  <section class="panel" id="menu">
-    <div class="panel-head">
-      <div>
-        <h2 class="h5 mb-1">منو</h2>
-        <div class="text-secondary small">اضافه کردن، ویرایش و حذف آیتم‌ها</div>
-      </div>
-      <div class="d-flex gap-2">
-        <div class="input-group input-group-sm vers-search">
-          <span class="input-group-text"><i class="bi bi-search"></i></span>
-          <input id="menuSearch" class="form-control" placeholder="جستجو در منو..." oninput="filterTable('menuSearch','menuTable')">
-        </div>
-        <button class="btn btn-sm btn-primary" data-bs-toggle="modal" data-bs-target="#menuCreateModal">
-          <i class="bi bi-plus-lg me-1"></i> افزودن
-        </button>
-      </div>
-    </div>
-
-    <div class="table-responsive">
-      <table class="table align-middle table-hover" id="menuTable">
-        <thead class="table-light">
-          <tr>
-            <th>#</th>
-            <th>نام</th>
-            <th>دسته</th>
-            <th>قیمت</th>
-            <th>وضعیت</th>
-            <th class="text-end">عملیات</th>
-          </tr>
-        </thead>
-        <tbody>
-          {% for it in items %}
-          <tr>
-            <td class="text-secondary">{{ it.ID }}</td>
-            <td class="fw-semibold">{{ it.Name }}</td>
-            <td><span class="badge text-bg-light border">{{ it.Category }}</span></td>
-            <td>{{ it.Price|money }} <span class="text-secondary small">تومان</span></td>
-            <td>
-              {% if it.IsAvailable %}
-                <span class="badge text-bg-success">فعال</span>
-              {% else %}
-                <span class="badge text-bg-secondary">غیرفعال</span>
-              {% endif %}
-            </td>
-            <td class="text-end">
-              <button class="btn btn-sm btn-outline-primary"
-                      data-bs-toggle="modal"
-                      data-bs-target="#menuEditModal"
-                      data-id="{{ it.ID }}"
-                      data-name="{{ it.Name }}"
-                      data-category="{{ it.Category }}"
-                      data-price="{{ it.Price }}"
-                      data-available="{{ it.IsAvailable }}">
-                <i class="bi bi-pencil"></i>
+    <div class="row g-4">
+      <!-- MENU -->
+      <div class="col-xl-7">
+        <section class="panel h-100 mb-0" id="menu">
+          <div class="panel-head">
+            <div>
+              <h2>منوی نوشیدنی و کیک</h2>
+              <div class="text-secondary small">مدیریت قیمت، دسته‌بندی و موجودی روز</div>
+            </div>
+            <div class="d-flex gap-2">
+              <div class="input-group input-group-sm vers-search">
+                <span class="input-group-text"><i class="bi bi-search"></i></span>
+                <input id="menuSearch" class="form-control" placeholder="جستجو..." oninput="filterTable('menuSearch','menuTable')">
+              </div>
+              <button class="btn btn-sm btn-primary" data-bs-toggle="modal" data-bs-target="#menuCreateModal">
+                <i class="bi bi-plus-lg"></i>
               </button>
-              <button class="btn btn-sm btn-outline-danger"
-                      type="button"
-                      data-delete-kind="menu"
-                      data-delete-id="{{ it.ID }}"
-                      data-delete-label="{{ it.Name }}">
-                <i class="bi bi-trash"></i>
-              </button>
-            </td>
-          </tr>
-          {% else %}
-          <tr><td colspan="6" class="text-center text-secondary py-4">هیچ آیتمی ثبت نشده است.</td></tr>
-          {% endfor %}
-        </tbody>
-      </table>
-    </div>
-  </section>
+            </div>
+          </div>
 
-  <!-- CUSTOMERS -->
-  <section class="panel mt-4" id="customers">
-    <div class="panel-head">
-      <div>
-        <h2 class="h5 mb-1">مشتریان</h2>
-        <div class="text-secondary small">مدیریت مشتریان (ویرایش/حذف)</div>
+          <div class="table-responsive">
+            <table class="table align-middle table-hover" id="menuTable">
+              <thead>
+                <tr>
+                  <th>نام آیتم</th>
+                  <th>دسته</th>
+                  <th>قیمت</th>
+                  <th>وضعیت</th>
+                  <th class="text-end">عملیات</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for it in items %}
+                <tr>
+                  <td class="fw-semibold">{{ it.Name }}</td>
+                  <td><span class="badge text-bg-light border">{{ it.Category }}</span></td>
+                  <td class="fw-bold">{{ it.Price|money }} <span class="text-secondary small fw-normal">تومان</span></td>
+                  <td>
+                    {% if it.IsAvailable %}
+                      <span class="badge rounded-pill text-bg-success">موجود</span>
+                    {% else %}
+                      <span class="badge rounded-pill text-bg-secondary">ناموجود</span>
+                    {% endif %}
+                  </td>
+                  <td class="text-end">
+                    <button class="btn btn-sm btn-outline-secondary rounded-3"
+                            data-bs-toggle="modal"
+                            data-bs-target="#menuEditModal"
+                            data-id="{{ it.ID }}"
+                            data-name="{{ it.Name }}"
+                            data-category="{{ it.Category }}"
+                            data-price="{{ it.Price }}"
+                            data-available="{{ it.IsAvailable }}">
+                      <i class="bi bi-pencil"></i>
+                    </button>
+                    <button class="btn btn-sm btn-outline-danger rounded-3"
+                            type="button"
+                            data-delete-kind="menu"
+                            data-delete-id="{{ it.ID }}"
+                            data-delete-label="{{ it.Name }}">
+                      <i class="bi bi-trash"></i>
+                    </button>
+                  </td>
+                </tr>
+                {% else %}
+                <tr><td colspan="5" class="text-center text-secondary py-4">هیچ آیتمی ثبت نشده است.</td></tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        </section>
       </div>
-      <div class="d-flex gap-2">
-        <div class="input-group input-group-sm vers-search">
-          <span class="input-group-text"><i class="bi bi-search"></i></span>
-          <input id="customerSearch" class="form-control" placeholder="جستجو در مشتریان..." oninput="filterTable('customerSearch','customersTable')">
-        </div>
-        <button class="btn btn-sm btn-primary" data-bs-toggle="modal" data-bs-target="#customerCreateModal">
-          <i class="bi bi-plus-lg me-1"></i> افزودن
-        </button>
+
+      <!-- CUSTOMERS -->
+      <div class="col-xl-5">
+        <section class="panel h-100 mb-0" id="customers">
+          <div class="panel-head">
+            <div>
+              <h2>باشگاه مشتریان</h2>
+              <div class="text-secondary small">فهرست مشتریان و شماره تماس</div>
+            </div>
+            <div class="d-flex gap-2">
+              <div class="input-group input-group-sm vers-search">
+                <span class="input-group-text"><i class="bi bi-search"></i></span>
+                <input id="customerSearch" class="form-control" placeholder="جستجو..." oninput="filterTable('customerSearch','customersTable')">
+              </div>
+              <button class="btn btn-sm btn-primary" data-bs-toggle="modal" data-bs-target="#customerCreateModal">
+                <i class="bi bi-plus-lg"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="table-responsive">
+            <table class="table align-middle table-hover" id="customersTable">
+              <thead>
+                <tr>
+                  <th>نام کامل</th>
+                  <th class="text-center">تلفن</th>
+                  <th class="text-end">عملیات</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for u in customers %}
+                <tr>
+                  <td class="fw-semibold">{{ u.FirstName }} {{ u.LastName }}</td>
+                  <td dir="ltr" class="text-center text-secondary">{{ u.Phone }}</td>
+                  <td class="text-end">
+                    <button class="btn btn-sm btn-outline-secondary rounded-3"
+                            data-bs-toggle="modal"
+                            data-bs-target="#customerEditModal"
+                            data-id="{{ u.ID }}"
+                            data-first="{{ u.FirstName }}"
+                            data-last="{{ u.LastName }}"
+                            data-phone="{{ u.Phone }}">
+                      <i class="bi bi-pencil"></i>
+                    </button>
+                    <button class="btn btn-sm btn-outline-danger rounded-3"
+                            type="button"
+                            data-delete-kind="customer"
+                            data-delete-id="{{ u.ID }}"
+                            data-delete-label="{{ u.FirstName }} {{ u.LastName }}">
+                      <i class="bi bi-trash"></i>
+                    </button>
+                  </td>
+                </tr>
+                {% else %}
+                <tr><td colspan="3" class="text-center text-secondary py-4">هیچ مشتری‌ای ثبت نشده است.</td></tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        </section>
       </div>
     </div>
+  </main>
+</div>
 
-    <div class="table-responsive">
-      <table class="table align-middle table-hover" id="customersTable">
-        <thead class="table-light">
-          <tr>
-            <th>#</th>
-            <th>نام</th>
-            <th>نام خانوادگی</th>
-            <th class="text-center">تلفن</th>
-            <th class="text-end">عملیات</th>
-          </tr>
-        </thead>
-        <tbody>
-          {% for u in customers %}
-          <tr>
-            <td class="text-secondary">{{ u.ID }}</td>
-            <td class="fw-semibold">{{ u.FirstName }}</td>
-            <td>{{ u.LastName }}</td>
-            <td dir="ltr" class="text-center text-muted">{{ u.Phone }}</td>
-            <td class="text-end">
-              <button class="btn btn-sm btn-outline-primary"
-                      data-bs-toggle="modal"
-                      data-bs-target="#customerEditModal"
-                      data-id="{{ u.ID }}"
-                      data-first="{{ u.FirstName }}"
-                      data-last="{{ u.LastName }}"
-                      data-phone="{{ u.Phone }}">
-                <i class="bi bi-pencil"></i>
-              </button>
-              <button class="btn btn-sm btn-outline-danger"
-                      type="button"
-                      data-delete-kind="customer"
-                      data-delete-id="{{ u.ID }}"
-                      data-delete-label="{{ u.FirstName }} {{ u.LastName }}">
-                <i class="bi bi-trash"></i>
-              </button>
-            </td>
-          </tr>
-          {% else %}
-          <tr><td colspan="5" class="text-center text-secondary py-4">هیچ مشتری‌ای ثبت نشده است.</td></tr>
-          {% endfor %}
-        </tbody>
-      </table>
-    </div>
-  </section>
-
-  <!-- ORDERS -->
-  <section class="panel mt-4" id="orders">
-    <div class="panel-head">
-      <div>
-        <h2 class="h5 mb-1">سفارش‌ها</h2>
-        <div class="text-secondary small">ثبت، ویرایش و حذف سفارش‌ها</div>
-      </div>
-      <div class="d-flex gap-2">
-        <div class="input-group input-group-sm vers-search">
-          <span class="input-group-text"><i class="bi bi-search"></i></span>
-          <input id="orderSearch" class="form-control" placeholder="جستجو در سفارش‌ها..." oninput="filterTable('orderSearch','ordersTable')">
-        </div>
-        <button class="btn btn-sm btn-primary" data-bs-toggle="modal" data-bs-target="#orderCreateModal">
-          <i class="bi bi-plus-lg me-1"></i> سفارش جدید
-        </button>
-      </div>
-    </div>
-
-    <div class="table-responsive">
-      <table class="table align-middle table-hover" id="ordersTable">
-        <thead class="table-light">
-          <tr>
-            <th>#</th>
-            <th>مشتری</th>
-            <th>آیتم</th>
-            <th>تعداد</th>
-            <th>جمع</th>
-            <th>وضعیت</th>
-            <th>یادداشت</th>
-            <th class="text-center">تاریخ ثبت</th>
-            <th class="text-end">عملیات</th>
-          </tr>
-        </thead>
-        <tbody>
-          {% for o in orders %}
-          <tr>
-            <td class="text-secondary">{{ o.OrderID }}</td>
-            <td class="fw-semibold">{{ o.FirstName }} {{ o.LastName }}</td>
-            <td>{{ o.ItemName }} <span class="text-secondary small">({{ o.Category }})</span></td>
-            <td>{{ o.Quantity }}</td>
-            <td>{{ o.TotalPrice|money }} <span class="text-secondary small">تومان</span></td>
-            <td>
-              {% if o.Status == 'پرداخت شد' %}
-                <span class="badge text-bg-success">{{ o.Status }}</span>
-              {% elif o.Status == 'لغو شد' %}
-                <span class="badge text-bg-danger">{{ o.Status }}</span>
-              {% elif o.Status == 'تحویل شد' %}
-                <span class="badge text-bg-info">{{ o.Status }}</span>
-              {% else %}
-                <span class="badge text-bg-warning">{{ o.Status }}</span>
-              {% endif %}
-            </td>
-            <td>{{ o.Notes or 'ندارد' }}</td>
-            <td class="text-center">{{ o.CreatedAt }}</td> 
-            <td class="text-end">
-              <button class="btn btn-sm btn-outline-primary"
-                      data-bs-toggle="modal"
-                      data-bs-target="#orderEditModal"
-                      data-id="{{ o.OrderID }}"
-                      data-user="{{ o.UserID }}"
-                      data-item="{{ o.ItemID }}"
-                      data-qty="{{ o.Quantity }}"
-                      data-status="{{ o.Status }}"
-                      data-notes="{{ o.Notes or '' }}">
-                <i class="bi bi-pencil"></i>
-              </button>
-              <button class="btn btn-sm btn-outline-danger"
-                      type="button"
-                      data-delete-kind="order"
-                      data-delete-id="{{ o.OrderID }}"
-                      data-delete-label="سفارش #{{ o.OrderID }}">
-                <i class="bi bi-trash"></i>
-              </button>
-            </td>
-          </tr>
-          {% else %}
-          <tr><td colspan="9" class="text-center text-secondary py-4">هیچ سفارشی ثبت نشده است.</td></tr>
-          {% endfor %}
-        </tbody>
-      </table>
-    </div>
-  </section>
-
-  <footer class="py-4 text-center text-secondary small">
-    ساخته شده برای <span class="fw-semibold">کافه ورس</span>
-  </footer>
-</main>
-
-<!-- Modals -->
 {% include 'partials/modals.html' %}
 {% include 'partials/confirm_delete.html' %}
-
 {% endblock %}
 
 {% block scripts %}

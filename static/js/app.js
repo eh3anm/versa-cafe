@@ -53,6 +53,18 @@ function setupDashboard(cfg){
   __deleteCfg = cfg;
 
   document.addEventListener('click', (ev) => {
+    const pill = ev.target.closest('[data-status-filter]');
+    if (pill) {
+      const targetStatus = pill.getAttribute('data-status-filter') || '';
+      document.querySelectorAll('[data-status-filter]').forEach((p) => p.classList.remove('active'));
+      pill.classList.add('active');
+      document.querySelectorAll('#ordersTable tbody tr[data-order-status]').forEach((row) => {
+        const rowStatus = row.getAttribute('data-order-status') || '';
+        row.style.display = (!targetStatus || rowStatus === targetStatus) ? '' : 'none';
+      });
+      return;
+    }
+
     const btn = ev.target.closest('[data-delete-kind]');
     if (!btn) return;
     openConfirmDelete(
